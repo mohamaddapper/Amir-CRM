@@ -174,7 +174,7 @@
     var clearBtn = popup.querySelector('.jalali-btn-clear');
 
     var yearOpts = '';
-    for (var yr = 1395; yr <= 1420; yr++) {
+    for (var yr = 1300; yr <= 1420; yr++) {
       yearOpts += '<option value="' + yr + '">' + toFa(yr) + '</option>';
     }
     yearSelect.innerHTML = yearOpts;

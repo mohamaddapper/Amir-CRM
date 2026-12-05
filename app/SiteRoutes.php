@@ -77,6 +77,10 @@ if ($action === 'sites') {
             . '</form></div>';
     }
 
+    $html .= '<style>
+        tr.site-row-expired, tr.site-row-expired td { background: rgba(239, 68, 68, 0.16) !important; }
+        tr.site-row-near, tr.site-row-near td { background: rgba(245, 158, 11, 0.16) !important; }
+    </style>';
     $html .= '<div class="card"><div class="section-head"><h1>لیست سایت‌ها</h1></div><div class="table-wrap"><table><thead><tr>'
         . '<th>مالک</th><th>نوع</th><th>جزئیات</th><th>تاریخ انقضا</th><th>مانده تا انقضا</th><th>شماره موبایل</th><th>توضیحات</th>';
     if ($canWrite) {
@@ -94,23 +98,19 @@ if ($action === 'sites') {
             $idx++;
             $jalaliExpiry = Helpers::faDigits(Helpers::gregorianToJalali((string)$r['expiry_date']));
             $daysLeft = (int)$today->diff(new DateTimeImmutable((string)$r['expiry_date']))->format('%r%a');
-            $rowStyle = '';
             if ($daysLeft < 0) {
-                $rClass = '';
-                $rowStyle = ' style="background:rgba(239,68,68,0.16)"';
+                $rClass = 'site-row-expired';
                 $daysBadge = '<span class="badge badge-danger">' . e(Helpers::faDigits((string)abs($daysLeft))) . ' روز گذشته</span>';
             } elseif ($daysLeft === 0) {
-                $rClass = '';
-                $rowStyle = ' style="background:rgba(245,158,11,0.16)"';
+                $rClass = 'site-row-near';
                 $daysBadge = '<span class="badge badge-warning">امروز انقضا</span>';
             } elseif ($daysLeft <= 15) {
-                $rClass = '';
-                $rowStyle = ' style="background:rgba(245,158,11,0.16)"';
+                $rClass = 'site-row-near';
                 $daysBadge = '<span class="badge badge-warning">' . e(Helpers::faDigits((string)$daysLeft)) . ' روز</span>';
             } else {
                 $daysBadge = e(Helpers::faDigits((string)$daysLeft)) . ' روز';
             }
-            $html .= '<tr class="' . $rClass . '"' . $rowStyle . '>'
+            $html .= '<tr class="' . $rClass . '">'
                 . '<td style="font-weight:700">' . e((string)$r['owner_name']) . '</td>'
                 . '<td><span class="badge">' . e(siteKindLabel((string)$r['service_kind'])) . '</span></td>'
                 . '<td>' . e((string)$r['service_detail']) . '</td>'

@@ -5,7 +5,10 @@ require dirname(__DIR__).'/vendor/autoload.php';
 use App\Support\Env; use App\Support\Database; use App\Support\Helpers;
 $config=require dirname(__DIR__).'/config/app.php'; date_default_timezone_set($config['timezone']);
 $env=Env::load(dirname(__DIR__).'/.env');
-session_start(['cookie_httponly'=>true,'cookie_secure'=>isset($_SERVER['HTTPS']),'cookie_samesite'=>'Lax']);
+$sessionDir=dirname(__DIR__).'/storage/sessions';
+if(!is_dir($sessionDir)){@mkdir($sessionDir,0755,true);}
+if(is_dir($sessionDir)&&is_writable($sessionDir)){session_save_path($sessionDir);}
+session_start(['cookie_httponly'=>true,'cookie_secure'=>!empty($_SERVER['HTTPS'])&&$_SERVER['HTTPS']!=='off','cookie_samesite'=>'Lax']);
 function e(?string $v):string{return htmlspecialchars((string)$v,ENT_QUOTES,'UTF-8');}
 function durationLabel(int $days):string{if($days>=29&&$days<=31)return '۱ ماهه';if($days>=90&&$days<=93)return '۳ ماهه';if($days>=180&&$days<=185)return '۶ ماهه';if($days===365)return '۱ ساله';return Helpers::faDigits((string)$days).' روز';}
 function remainingLabel(string $endDate,string $status):string{if($status==='cancelled')return '';$today=new DateTimeImmutable('today');$end=new DateTimeImmutable($endDate);$days=(int)$today->diff($end)->format('%r%a');return $days<0?'':Helpers::faDigits((string)$days).' روز';}

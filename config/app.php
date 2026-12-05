@@ -1,7 +1,7 @@
 <?php
 declare(strict_types=1);
 return [
- 'name'=>'۲ کیلو کاغذ | مدیریت مشتریان',
+ 'name'=>'امیر حسینی | مدیریت مشتریان',
  'timezone'=>'Asia/Tehran',
  'date_contract'=>'excel_start_plus_duration',
  'sms_mode'=>'off',

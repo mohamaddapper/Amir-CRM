@@ -177,8 +177,8 @@ if (in_array($action, $financeActions, true)) {
                         . '<div class="action-dropdown-menu">'
                         . '<a class="action-menu-item" href="?action=invoice_view&amp;id=' . (int)$inv['id'] . '"><span class="action-icon">👁</span><span class="action-label">مشاهده و پرداخت</span></a>'
                         . '<a class="action-menu-item" target="_blank" href="?action=invoice_print&amp;id=' . (int)$inv['id'] . '"><span class="action-icon">🖨</span><span class="action-label">نسخه چاپی</span></a>'
-                        . ($canManageFinance ? '<a class="action-menu-item item-edit" href="?action=invoice_edit&amp;id=' . (int)$inv['id'] . '"><span class="action-icon">✏</span><span class="action-label">ویرایش</span></a>' : '')
-                        . ($canManageFinance ? '<form method="post" action="?action=invoice_delete" class="action-menu-form" onsubmit="return confirm(\'آیا از حذف این فاکتور مطمئن هستید؟ اقلام و اقساط آن حذف خواهند شد.\')"><input type="hidden" name="_csrf" value="' . e(csrf()) . '"><input type="hidden" name="id" value="' . (int)$inv['id'] . '"><button class="action-menu-item item-delete" type="submit"><span class="action-icon">🗑</span><span class="action-label">حذف فاکتور</span></button></form>' : '')
+                        . ($canManageFinance ? '<a class="action-menu-item item-edit" href="?action=invoice_edit&amp;id=' . (int)$inv['id'] . '"><span class="action-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="action-label">ویرایش</span></a>' : '')
+                        . ($canManageFinance ? '<form method="post" action="?action=invoice_delete" class="action-menu-form" onsubmit="return confirm(\'آیا از حذف این فاکتور مطمئن هستید؟ اقلام و اقساط آن حذف خواهند شد.\')"><input type="hidden" name="_csrf" value="' . e(csrf()) . '"><input type="hidden" name="id" value="' . (int)$inv['id'] . '"><button class="action-menu-item item-delete" type="submit"><span class="action-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span class="action-label">حذف فاکتور</span></button></form>' : '')
                         . '</div></details>';
 
                     $html .= '<tr class="' . $rClass . '">'
@@ -235,7 +235,7 @@ if (in_array($action, $financeActions, true)) {
                     $dueFa = Helpers::faDigits(Helpers::gregorianToJalali($m['due_date']));
                     $badge = ($m['status'] === 'paid')
                         ? '<span class="badge badge-success">پرداخت‌شده</span>'
-                        : ($isOverdue ? '<span class="badge badge-danger">⚠️ معوق: ' . $dueFa . '</span>' : '<span class="badge badge-warning">در انتظار: ' . $dueFa . '</span>');
+                        : ($isOverdue ? '<span class="badge badge-danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> معوق: ' . $dueFa . '</span>' : '<span class="badge badge-warning">در انتظار: ' . $dueFa . '</span>');
 
                     $actionBtn = '';
                     if ($m['status'] === 'pending' && $canManageFinance) {
@@ -760,7 +760,7 @@ if (in_array($action, $financeActions, true)) {
         $stBadge = match ($inv['status']) {
             'paid' => '<span class="badge badge-success" style="font-size:0.95rem;padding:6px 14px">✓ تسویه‌شده کامل</span>',
             'partial' => '<span class="badge badge-warning" style="font-size:0.95rem;padding:6px 14px">⚡ پرداخت ناقص (دارای مانده)</span>',
-            default => '<span class="badge badge-danger" style="font-size:0.95rem;padding:6px 14px">⚠️ پرداخت‌نشده</span>',
+            default => '<span class="badge badge-danger" style="font-size:0.95rem;padding:6px 14px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> پرداخت‌نشده</span>',
         };
 
         $html = '<div class="card finance-card">'
@@ -836,7 +836,7 @@ if (in_array($action, $financeActions, true)) {
                 $dueFa = Helpers::faDigits(Helpers::gregorianToJalali($m['due_date']));
                 $mBadge = ($m['status'] === 'paid')
                     ? '<span class="badge badge-success">✓ پرداخت‌شده</span>'
-                    : ($isOverdue ? '<span class="badge badge-danger">⚠️ معوق</span>' : '<span class="badge badge-warning">در انتظار سررسید</span>');
+                    : ($isOverdue ? '<span class="badge badge-danger"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> معوق</span>' : '<span class="badge badge-warning">در انتظار سررسید</span>');
 
                 $actionHtml = '';
                 if ($m['status'] === 'pending' && $canManageFinance) {
@@ -1054,7 +1054,7 @@ if (in_array($action, $financeActions, true)) {
     <!-- Header -->
     <div class="print-header">
         <div>
-            <div style="font-size:1.6rem;font-weight:900;color:#3a5b29;letter-spacing:-0.5px">۲ کیلو کاغذ</div>
+            <div style="font-size:1.6rem;font-weight:900;color:#3a5b29;letter-spacing:-0.5px">امیر حسینی</div>
             <div style="font-size:0.86rem;color:#64748b;margin-top:2px">مرجع تخصصی صنعت کاغذ، مقوا و بسته‌بندی کشور</div>
             <div style="font-size:0.86rem;color:#64748b;margin-top:2px">وب‌سایت: crm.2kilopaper.ir | 2kilopaper.ir</div>
         </div>
@@ -1083,7 +1083,7 @@ if (in_array($action, $financeActions, true)) {
     <div class="parties-grid">
         <div class="party-box">
             <h4>مشخصات فروشنده</h4>
-            <p><strong>نام مجموعه:</strong> ۲ کیلو کاغذ</p>
+            <p><strong>نام مجموعه:</strong> امیر حسینی</p>
             <p><strong>زمینه فعالیت:</strong> خدمات تبلیغات آنلاین و اشتراک‌های تخصصی</p>
             <p><strong>کارشناس مربوطه:</strong> <?=e($inv['creator_name'])?></p>
         </div>
@@ -1177,14 +1177,14 @@ if (in_array($action, $financeActions, true)) {
 
     <!-- Bank details note -->
     <div style="margin-top:20px;padding:12px 16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;font-size:0.86rem;color:#334155">
-        <strong>اطلاعات حساب جهت واریز:</strong> لطفاً مبالغ فاکتور را به حساب / کارت به نام ۲ کیلو کاغذ واریز نموده و شماره پیگیری را جهت تسویه در سامانه اعلام فرمایید.
+        <strong>اطلاعات حساب جهت واریز:</strong> لطفاً مبالغ فاکتور را به حساب / کارت به نام امیر حسینی واریز نموده و شماره پیگیری را جهت تسویه در سامانه اعلام فرمایید.
     </div>
 
     <!-- Signatures -->
     <div class="signature-grid">
         <div class="signature-box">
             <span style="font-weight:700">مهر و امضای فروشنده:</span>
-            <span style="color:#94a3b8;font-size:0.82rem">۲ کیلو کاغذ</span>
+            <span style="color:#94a3b8;font-size:0.82rem">امیر حسینی</span>
         </div>
         <div class="signature-box">
             <span style="font-weight:700">مهر و امضای خریدار:</span>
@@ -1506,7 +1506,7 @@ function customerFinancesHtml(PDO $pdo, int $customerId): string {
             $invOps = '<details class="action-dropdown"><summary class="btn-action-trigger" title="عملیات"><span>عملیات</span><span class="action-arrow">▾</span></summary><div class="action-dropdown-menu">'
                 . '<a class="action-menu-item" href="?action=invoice_view&amp;id='.$inv['id'].'"><span class="action-icon">👁</span><span class="action-label">مشاهده و جزئیات</span></a>'
                 . '<a class="action-menu-item" href="?action=invoice_print&amp;id='.$inv['id'].'" target="_blank"><span class="action-icon">🖨</span><span class="action-label">نسخه چاپی رسمی</span></a>'
-                . ($canManageFinance ? '<a class="action-menu-item item-edit" href="?action=invoice_edit&amp;id='.$inv['id'].'"><span class="action-icon">✏</span><span class="action-label">ویرایش</span></a>' : '')
+                . ($canManageFinance ? '<a class="action-menu-item item-edit" href="?action=invoice_edit&amp;id='.$inv['id'].'"><span class="action-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></span><span class="action-label">ویرایش</span></a>' : '')
                 . '</div></details>';
 
             $html .= '<tr class="'.$rClass.'">';

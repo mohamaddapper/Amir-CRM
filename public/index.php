@@ -204,6 +204,8 @@ function renderNavHtml(string $currentAction = ''): string {
     $html .= '<div class="nav-lower">';
     $html .= '<span class="nav-bottom">';
     $html .= '<a class="btn'.($currentAction==='dashboard'?' active':'').'" href="?">داشبورد</a>';
+    $html .= '<a class="btn'.(in_array($currentAction,['sites','site_edit'],true)?' active':'').'" href="?action=sites">سایت</a>';
+    $html .= '<a class="btn'.(in_array($currentAction,['birthdays','birthday_edit'],true)?' active':'').'" href="?action=birthdays">تاریخ تولد</a>';
     $html .= '<a class="btn'.($currentAction==='customers'?' active':'').'" href="?action=customers">مشتریان</a>';
     if ($canCustomerForm) {
         $html .= '<a class="btn'.($currentAction==='customer_form'?' active':'').'" href="?action=customer_form">مشتری جدید</a>';
@@ -223,8 +225,6 @@ function renderNavHtml(string $currentAction = ''): string {
     if ($canSmsLog) {
         $html .= '<a class="btn'.($currentAction==='sms_log'?' active':'').'" href="?action=sms_log">گزارش پیامک‌ها</a>';
     }
-    $html .= '<a class="btn'.(in_array($currentAction,['birthdays','birthday_edit'],true)?' active':'').'" href="?action=birthdays">تاریخ تولد</a>';
-    $html .= '<a class="btn'.(in_array($currentAction,['sites','site_edit'],true)?' active':'').'" href="?action=sites">سایت</a>';
     $html .= '</span>';
     $html .= '</div>';
     $html .= '</div>';

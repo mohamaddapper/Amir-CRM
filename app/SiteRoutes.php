@@ -96,11 +96,16 @@ if ($action === 'sites') {
             $daysLeft = (int)$today->diff(new DateTimeImmutable((string)$r['expiry_date']))->format('%r%a');
             $rowStyle = '';
             if ($daysLeft < 0) {
-                $rowStyle = ' style="background:rgba(239,68,68,0.14)"';
+                $rClass = '';
+                $rowStyle = ' style="background:rgba(239,68,68,0.16)"';
                 $daysBadge = '<span class="badge badge-danger">' . e(Helpers::faDigits((string)abs($daysLeft))) . ' روز گذشته</span>';
             } elseif ($daysLeft === 0) {
+                $rClass = '';
+                $rowStyle = ' style="background:rgba(245,158,11,0.16)"';
                 $daysBadge = '<span class="badge badge-warning">امروز انقضا</span>';
             } elseif ($daysLeft <= 15) {
+                $rClass = '';
+                $rowStyle = ' style="background:rgba(245,158,11,0.16)"';
                 $daysBadge = '<span class="badge badge-warning">' . e(Helpers::faDigits((string)$daysLeft)) . ' روز</span>';
             } else {
                 $daysBadge = e(Helpers::faDigits((string)$daysLeft)) . ' روز';

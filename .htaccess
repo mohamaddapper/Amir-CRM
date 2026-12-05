@@ -1,0 +1,27 @@
+# 2 Kilo Paper CRM - Root Apache Configuration
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block access to hidden and sensitive files
+    RewriteRule ^\.env - [F,L,NC]
+    RewriteRule ^database/ - [F,L,NC]
+    RewriteRule ^storage/private/ - [F,L,NC]
+    RewriteRule ^composer\.(json|lock) - [F,L,NC]
+    RewriteRule \.(sql|log|bak|lock)$ - [F,L,NC]
+
+    # If document root points to repository root, forward requests to /public
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+
+<FilesMatch "^\.env|composer\.(json|lock)|\.(sql|log|bak|lock)$">
+    <IfModule mod_authz_core.c>
+        Require all denied
+    </IfModule>
+    <IfModule !mod_authz_core.c>
+        Order deny,allow
+        Deny from all
+    </IfModule>
+</FilesMatch>

@@ -1,0 +1,7 @@
+{
+  "name":"2kilopaper/crm",
+  "description":"سامانه مستقل مدیریت مشتریان و خدمات ۲ کیلو کاغذ",
+  "type":"project",
+  "require":{"php":"^8.3","ext-pdo":"*","ext-pdo_mysql":"*","ext-mbstring":"*","ext-json":"*","ext-curl":"*"},
+  "autoload":{"psr-4":{"App\\":"app/"}}
+}

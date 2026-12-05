@@ -1,0 +1,38 @@
+[14-Nov-2026 01:47:25 Asia/Tehran] PHP Parse error:  syntax error, unexpected token "\" in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 16
+[14-Nov-2026 01:48:03 Asia/Tehran] PHP Parse error:  syntax error, unexpected token ";" in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 16
+[14-Nov-2026 01:53:05 Asia/Tehran] PHP Parse error:  syntax error, unexpected identifier "pending", expecting ")" in /home/jsnedxhi/crm.2kilopaper.ir/public/index.php on line 21
+[14-Nov-2026 02:01:08 Asia/Tehran] PHP Warning:  Undefined variable $remaining in /home/jsnedxhi/crm.2kilopaper.ir/public/index.php on line 22
+[14-Nov-2026 02:01:08 Asia/Tehran] PHP Warning:  foreach() argument must be of type array|object, null given in /home/jsnedxhi/crm.2kilopaper.ir/public/index.php on line 22
+[14-Nov-2026 02:01:08 Asia/Tehran] PHP Warning:  Undefined variable $remaining in /home/jsnedxhi/crm.2kilopaper.ir/public/index.php on line 22
+[14-Nov-2026 02:01:08 Asia/Tehran] PHP Warning:  foreach() argument must be of type array|object, null given in /home/jsnedxhi/crm.2kilopaper.ir/public/index.php on line 22
+[14-Nov-2026 02:01:08 Asia/Tehran] PHP Warning:  Undefined variable $remaining in /home/jsnedxhi/crm.2kilopaper.ir/public/index.php on line 22
+[14-Nov-2026 02:01:08 Asia/Tehran] PHP Warning:  foreach() argument must be of type array|object, null given in /home/jsnedxhi/crm.2kilopaper.ir/public/index.php on line 22
+[14-Nov-2026 02:23:01 Asia/Tehran] PHP Warning:  Undefined array key "end_date" in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 8
+[14-Nov-2026 02:23:01 Asia/Tehran] PHP Fatal error:  Uncaught TypeError: strtotime(): Argument #1 ($datetime) must be of type string, null given in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php:8
+Stack trace:
+#0 /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php(8): strtotime(NULL)
+#1 /home/jsnedxhi/crm.2kilopaper.ir/public/index.php(17): require('/home/jsnedxhi/...')
+#2 {main}
+  thrown in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 8
+[14-Nov-2026 02:23:05 Asia/Tehran] PHP Warning:  Undefined array key "end_date" in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 8
+[14-Nov-2026 02:23:05 Asia/Tehran] PHP Fatal error:  Uncaught TypeError: strtotime(): Argument #1 ($datetime) must be of type string, null given in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php:8
+Stack trace:
+#0 /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php(8): strtotime(NULL)
+#1 /home/jsnedxhi/crm.2kilopaper.ir/public/index.php(17): require('/home/jsnedxhi/...')
+#2 {main}
+  thrown in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 8
+[14-Nov-2026 02:23:30 Asia/Tehran] PHP Warning:  Undefined array key "end_date" in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 8
+[14-Nov-2026 02:23:30 Asia/Tehran] PHP Fatal error:  Uncaught TypeError: strtotime(): Argument #1 ($datetime) must be of type string, null given in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php:8
+Stack trace:
+#0 /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php(8): strtotime(NULL)
+#1 /home/jsnedxhi/crm.2kilopaper.ir/public/index.php(17): require('/home/jsnedxhi/...')
+#2 {main}
+  thrown in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 8
+[14-Nov-2026 02:27:04 Asia/Tehran] PHP Warning:  Undefined array key "end_date" in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 8
+[14-Nov-2026 02:27:04 Asia/Tehran] PHP Fatal error:  Uncaught TypeError: strtotime(): Argument #1 ($datetime) must be of type string, null given in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php:8
+Stack trace:
+#0 /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php(8): strtotime(NULL)
+#1 /home/jsnedxhi/crm.2kilopaper.ir/public/index.php(17): require('/home/jsnedxhi/...')
+#2 {main}
+  thrown in /home/jsnedxhi/crm.2kilopaper.ir/app/ExtraRoutes.php on line 8
+[14-Nov-2026 02:27:46 Asia/Tehran] PHP Parse error:  syntax error, unexpected token "\" in /home/jsnedxhi/crm.2kilopaper.ir/app/Support/Helpers.php on line 10

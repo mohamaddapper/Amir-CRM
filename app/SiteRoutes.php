@@ -78,25 +78,39 @@ if ($action === 'sites') {
     }
 
     $html .= '<div class="card"><div class="section-head"><h1>لیست سایت‌ها</h1></div><div class="table-wrap"><table><thead><tr>'
-        . '<th>مالک</th><th>نوع</th><th>جزئیات</th><th>تاریخ انقضا</th><th>شماره موبایل</th><th>توضیحات</th>';
+        . '<th>مالک</th><th>نوع</th><th>جزئیات</th><th>تاریخ انقضا</th><th>مانده تا انقضا</th><th>شماره موبایل</th><th>توضیحات</th>';
     if ($canWrite) {
         $html .= '<th style="width:90px">عملیات</th>';
     }
     $html .= '</tr></thead><tbody>';
 
     if (empty($rows)) {
-        $html .= '<tr><td colspan="' . ($canWrite ? 7 : 6) . '" style="text-align:center;color:var(--muted)">هنوز موردی ثبت نشده است.</td></tr>';
+        $html .= '<tr><td colspan="' . ($canWrite ? 8 : 7) . '" style="text-align:center;color:var(--muted)">هنوز موردی ثبت نشده است.</td></tr>';
     } else {
+        $today = new DateTimeImmutable('today');
         $idx = 0;
         foreach ($rows as $r) {
             $rClass = ($idx % 2 === 0) ? 'row-white' : 'row-striped';
             $idx++;
             $jalaliExpiry = Helpers::faDigits(Helpers::gregorianToJalali((string)$r['expiry_date']));
-            $html .= '<tr class="' . $rClass . '">'
+            $daysLeft = (int)$today->diff(new DateTimeImmutable((string)$r['expiry_date']))->format('%r%a');
+            $rowStyle = '';
+            if ($daysLeft < 0) {
+                $rowStyle = ' style="background:rgba(239,68,68,0.14)"';
+                $daysBadge = '<span class="badge badge-danger">' . e(Helpers::faDigits((string)abs($daysLeft))) . ' روز گذشته</span>';
+            } elseif ($daysLeft === 0) {
+                $daysBadge = '<span class="badge badge-warning">امروز انقضا</span>';
+            } elseif ($daysLeft <= 15) {
+                $daysBadge = '<span class="badge badge-warning">' . e(Helpers::faDigits((string)$daysLeft)) . ' روز</span>';
+            } else {
+                $daysBadge = e(Helpers::faDigits((string)$daysLeft)) . ' روز';
+            }
+            $html .= '<tr class="' . $rClass . '"' . $rowStyle . '>'
                 . '<td style="font-weight:700">' . e((string)$r['owner_name']) . '</td>'
                 . '<td><span class="badge">' . e(siteKindLabel((string)$r['service_kind'])) . '</span></td>'
                 . '<td>' . e((string)$r['service_detail']) . '</td>'
                 . '<td>' . e($jalaliExpiry) . '</td>'
+                . '<td>' . $daysBadge . '</td>'
                 . '<td>' . e(Helpers::faDigits((string)$r['mobile'])) . '</td>'
                 . '<td>' . e((string)($r['description'] ?? '—')) . '</td>';
             if ($canWrite) {
